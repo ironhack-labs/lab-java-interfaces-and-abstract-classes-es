@@ -337,3 +337,26 @@ Una vez que termines la tarea, envía un enlace URL a tu repositorio o tu solici
   ```
 
 </details>
+
+
+---
+
+## Solution notes: IntArrayList vs IntVector
+
+Both classes store `int` values in an array and replace it with a bigger one when it is full.
+
+| Class | Default length | Growth when full |
+|---|---|---|
+| `IntArrayList` | 10 | +50% (10 -> 15 -> 22) |
+| `IntVector` | 20 | x2 (20 -> 40 -> 80) |
+
+**When `IntArrayList` is more efficient:** when the list stays small or grows slowly and memory matters. For example, a list that will hold about 12 numbers: `IntArrayList` ends with an array of 15 slots, while `IntVector` reserves 20 slots from the start. Growing by 50% wastes less unused space.
+
+**When `IntVector` is more efficient:** when many elements are added and speed matters. For example, loading 1,000,000 numbers: doubling needs far fewer resize operations (about 16) than growing by 50% (about 29). Each resize copies the whole array, so fewer resizes means less copying.
+
+## How to run
+
+```
+mvn compile
+java -cp target/classes com.ironhack.Main
+```
